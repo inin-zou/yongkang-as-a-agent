@@ -23,7 +23,7 @@ const DEFAULT_DOMAIN_TREE = `AI Engineering
 └── Creative AI & Content`
 
 const DEFAULT_BIO = [
-  'AI Engineer. My way of learning: BFS -> DFS',
+  'My way of learning: BFS -> DFS',
   "BFS: I try everything that interests me, don't want to become boring.\nDFS: building solid projects that real users depend on.",
 ]
 

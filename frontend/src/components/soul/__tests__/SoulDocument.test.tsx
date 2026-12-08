@@ -134,12 +134,17 @@ describe('SOUL pages', () => {
         expect(link).toHaveAttribute('rel', 'noreferrer')
       }
     }
-    expect(screen.getByText(/Research Engineer, Post-Training at MX AI Lab\./)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'MX AI Lab' })).not.toBeInTheDocument()
-    // Three lines: role, past roles, music.
-    const intro = container.querySelector('.soul-previously')!
-    expect(intro.querySelectorAll('br')).toHaveLength(2)
-    expect(intro.innerHTML).toMatch(/Mozart AI<\/a>\.<br>I also make music as <strong>inhibitor<\/strong>\./)
+    // Profile facts as labelled rows: NOW / BEFORE / FOCUS / ALSO.
+    const facts = container.querySelector('#hero dl.soul-facts')!
+    const rows = [...facts.querySelectorAll('dt')].map(dt => [dt.textContent, dt.nextElementSibling?.textContent])
+    expect(rows).toEqual([
+      ['now', 'Research Engineer, Post-Training · MX AI Lab'],
+      ['before', 'Epiminds · Mozart AI'],
+      ['focus', 'Agent Runtime · Context Engineering · Agent Eval'], // the page's default currently
+      ['also', 'makes music as inhibitor'],
+    ])
+    expect(container.querySelector('.soul-previously, .soul-music, .soul-currently')).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'JOURNEY' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'In progress' })).not.toBeInTheDocument()
   })

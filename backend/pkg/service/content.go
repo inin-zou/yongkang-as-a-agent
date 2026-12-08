@@ -22,9 +22,9 @@ import (
 // and selectedWork.tsx. Change them together.
 const (
 	profileEmail     = "yongkang.zou.ai@gmail.com"
-	profileRole      = "Research Engineer, Post-Training at MX AI Lab."
-	profilePast      = "Previously at Epiminds and Mozart AI."
-	profileMusic     = "I also make music as inhibitor."
+	profileNow       = "Research Engineer, Post-Training · MX AI Lab"
+	profileBefore    = "Epiminds · Mozart AI"
+	profileAlso      = "makes music as inhibitor"
 	profileEducation = "MSc Computer Science · Université Paris Dauphine–PSL"
 	profileOrigin    = "From Nanjing to France, from economics to computer science."
 )
@@ -70,7 +70,7 @@ type soulPage struct {
 func defaultSoul() soulPage {
 	return soulPage{
 		Bio: []string{
-			"AI Engineer. My way of learning: BFS -> DFS",
+			"My way of learning: BFS -> DFS",
 			"BFS: I try everything that interests me, don't want to become boring.\nDFS: building solid projects that real users depend on.",
 		},
 		Currently: "Agent Runtime · Context Engineering · Agent Eval",
@@ -207,8 +207,11 @@ func (s *SEOService) writeProfile(d *htmlDoc) {
 	for _, p := range soul.Bio {
 		d.el("p", p)
 	}
-	d.raw("<p>" + esc(profileRole) + "<br>" + esc(profilePast) + "<br>" + esc(profileMusic) + "</p>\n")
-	d.el("p", "Currently: "+soul.Currently)
+	d.raw("<dl>\n")
+	for _, f := range [][2]string{{"Now", profileNow}, {"Before", profileBefore}, {"Focus", soul.Currently}, {"Also", profileAlso}} {
+		d.raw("<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>\n")
+	}
+	d.raw("</dl>\n")
 	if hackathons, err := s.content.GetHackathons(); err == nil && len(hackathons) > 0 {
 		d.el("p", fmt.Sprintf("%d hackathons, %d wins.", len(hackathons), hackathonWins(hackathons)))
 	}
@@ -440,11 +443,10 @@ func (s *SEOService) LLMs() []byte {
 		line("%s", strings.ReplaceAll(p, "\n", " "))
 		line("")
 	}
-	line("%s", profileRole)
-	line("%s", profilePast)
-	line("%s", profileMusic)
-	line("")
-	line("- Currently: %s", soul.Currently)
+	line("- Now: %s", profileNow)
+	line("- Before: %s", profileBefore)
+	line("- Focus: %s", soul.Currently)
+	line("- Also: %s", profileAlso)
 	if hackathons, err := s.content.GetHackathons(); err == nil && len(hackathons) > 0 {
 		line("- Hackathons: %d, with %d wins", len(hackathons), hackathonWins(hackathons))
 	}

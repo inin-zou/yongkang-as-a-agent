@@ -37,13 +37,12 @@ func TestBodyProfile(t *testing.T) {
 		`<div class="prerender">`,
 		"<h1>Yongkang Zou — AI Engineer in Shanghai</h1>",
 		"<p>Stored bio &lt;b&gt;.</p>",
-		"Currently: Agent Eval",
 		"Languages: Chinese (native)", // default kept when the stored page omits it
 		"4 hackathons, 2 wins.",       // no result and Finalist are not wins
 		`<a href="https://github.com/inin-zou/Clio">Clio</a>`,
 		`<a href="/files/memory/technical/voice">Voice &lt;agents&gt;</a> (2026-03-01)`,
 		"MSc Computer Science",
-		"<p>Research Engineer, Post-Training at MX AI Lab.<br>Previously at Epiminds and Mozart AI.<br>I also make music as inhibitor.</p>",
+		"<dl>\n<dt>Now</dt><dd>Research Engineer, Post-Training · MX AI Lab</dd>\n<dt>Before</dt><dd>Epiminds · Mozart AI</dd>\n<dt>Focus</dt><dd>Agent Eval</dd>\n<dt>Also</dt><dd>makes music as inhibitor</dd>\n</dl>",
 		"<li>MX AI Lab — Research Engineer, 2026</li>", // no URL: no link
 		`<a href="https://epiminds.com/">Epiminds</a> — Founding AI Engineer`,
 		`<a href="mailto:yongkang.zou.ai@gmail.com">`,
@@ -130,7 +129,8 @@ func TestLLMs(t *testing.T) {
 		"- [Voice <agents>](https://yongkang.dev/files/memory/technical/voice) (2026-03-01): Latency notes.",
 		"## Optional",
 		"- Research Engineer at MX AI Lab, 2026\n",
-		"Previously at Epiminds and Mozart AI.\nI also make music as inhibitor.\n",
+		"- Now: Research Engineer, Post-Training · MX AI Lab\n- Before: Epiminds · Mozart AI\n- Focus: ",
+		"- Also: makes music as inhibitor\n",
 		"- Founding AI Engineer at [Epiminds](https://epiminds.com/), 2026",
 	} {
 		if !strings.Contains(out, want) {

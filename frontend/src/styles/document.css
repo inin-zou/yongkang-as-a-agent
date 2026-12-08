@@ -327,8 +327,9 @@
 
 /* SOUL one-page document. */
 .document-layout .soul-readme .soul-section { border-top: 0; padding: 28px 0; scroll-margin-top: 24px; }
-.document-layout .soul-previously { margin: 16px 0 0; }
-.document-layout .soul-currently { margin: 16px 0 20px; }
+.document-layout .soul-facts { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 16px; margin: 24px 0 20px; }
+.document-layout .soul-facts dt { font: 12px/1.9 var(--font-mono, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); }
+.document-layout .soul-facts dd { margin: 0; line-height: 1.6; }
 .document-layout .soul-readme a, .document-layout .soul-footer a { text-decoration: underline; text-underline-offset: 3px; }
 .document-layout .soul-social-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .document-layout .soul-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }

@@ -28,7 +28,7 @@ function FeaturedTrack() {
   </div>
 }
 
-// The hard-coded profile lines below (previously, background, education) are
+// The hard-coded profile lines below (facts, background, education) are
 // mirrored in backend/pkg/service/content.go for crawlers and /llms.txt.
 export default function SoulReadmeContent({ bio, currently }: { bio: string[]; currently: string }) {
   const { hash, key } = useLocation()
@@ -43,8 +43,12 @@ export default function SoulReadmeContent({ bio, currently }: { bio: string[]; c
     <SoulReveal><header id="hero" className="soul-hero soul-readme-hero">
       <h1>Yongkang Zou</h1>
       {bio.map((paragraph, index) => <p className={index === 0 ? 'soul-lead' : 'soul-bio-secondary'} key={index}>{paragraph}</p>)}
-      <p className="soul-previously">Research Engineer, Post-Training at MX AI Lab.<br />Previously at <a href="https://epiminds.com/" target="_blank" rel="noreferrer">Epiminds</a> and <a href="https://mozartai.com/" target="_blank" rel="noreferrer">Mozart AI</a>.<br />I also make music as <strong>inhibitor</strong>.</p>
-      <p className="document-muted soul-currently">{currently}</p>
+      <dl className="soul-facts">
+        <dt>now</dt><dd>Research Engineer, Post-Training · MX AI Lab</dd>
+        <dt>before</dt><dd><a href="https://epiminds.com/" target="_blank" rel="noreferrer">Epiminds</a> · <a href="https://mozartai.com/" target="_blank" rel="noreferrer">Mozart AI</a></dd>
+        <dt>focus</dt><dd>{currently}</dd>
+        <dt>also</dt><dd>makes music as <strong>inhibitor</strong></dd>
+      </dl>
       <nav className="soul-social-links" aria-label="Social links"><a href="mailto:yongkang.zou.ai@gmail.com">email</a><a href="https://github.com/inin-zou" target="_blank" rel="noreferrer">github</a><a href="https://linkedin.com/in/yongkang-zou" target="_blank" rel="noreferrer">linkedin</a></nav>
     </header></SoulReveal>
     <SoulReveal><section id="work" className="soul-section" aria-labelledby="soul-work-title">
