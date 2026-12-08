@@ -134,7 +134,7 @@ describe('SOUL pages', () => {
         expect(link).toHaveAttribute('rel', 'noreferrer')
       }
     }
-    expect(screen.getByText(/Research Engineer, Post-Training at MX AI Lab\. Previously at/)).toBeInTheDocument()
+    expect(screen.getByText(/Research Engineer, Post-Training at MX AI Lab\./)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'MX AI Lab' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'JOURNEY' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'In progress' })).not.toBeInTheDocument()
