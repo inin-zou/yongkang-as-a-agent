@@ -31,4 +31,12 @@ describe('viewScale', () => {
     expect(portrait).toBe(false)
     expect(640 * scale).toBeLessThanOrEqual(390)
   })
+
+  it('gives short phones and landscape phones a bigger whole step', () => {
+    expect(viewScale(375, 667, 2, false).scale).toBe(1.5) // portrait: 667·0.45/200 → 3 device px
+    const landscape = viewScale(844, 390, 3, false)
+    expect(landscape.portrait).toBe(false)
+    expect(landscape.scale).toBeCloseTo(4 / 3) // 3.96 → 4, overflowing 844 by 9 px
+    expect(640 * landscape.scale).toBeLessThanOrEqual(844 * 1.015)
+  })
 })

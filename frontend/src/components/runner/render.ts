@@ -1,6 +1,6 @@
 import { figureMask, type RunFrame } from './figure'
 import { cityAt, figureScaleAt, inTear, tearProgress, type City } from './script'
-import { ARRIVE_X, GRID_H, GRID_W, GROUND_Y, type Entity, type RunnerState } from './sim'
+import { ARRIVE_X, FIGURE_X, GRID_H, GRID_W, GROUND_Y, type Entity, type RunnerState } from './sim'
 import { CLOUD, KNOWLEDGE, LANDMARKS, NOTE, OBSTACLES, PEARL_X, TROPHY, type PixelArt } from './sprites'
 
 export type Layer =
@@ -29,9 +29,19 @@ type Palette = Readonly<Record<'#' | '+', string>>
 const FAR_BANK = GROUND_Y - 10
 const PEARL_CENTRE = ARRIVE_X + 66 // the figure stops at the tower's foot, the tower clear to its right
 const LANDMARK_LEFT: Record<City, number> = { nanjing: 372, paris: 438, shanghai: PEARL_CENTRE - PEARL_X }
-// Phone portrait only shows the grid just right of the figure: bring Nanjing
-// and Paris in; Shanghai stays put and the view follows the figure to it.
-const NARROW_LEFT: Record<City, number> = { ...LANDMARK_LEFT, nanjing: 136, paris: 168 }
+// Phone portrait only shows ~230 grid pixels from just left of the figure:
+// every landmark comes in, and the Oriental Pearl Tower stands at x 220.
+// There the figure's run to the tower is drawn over the shorter distance
+// (see figureDrawX), so it still stops at the tower's foot.
+export const NARROW_PEARL_CENTRE = 220
+const NARROW_ARRIVE_X = NARROW_PEARL_CENTRE - (PEARL_CENTRE - ARRIVE_X)
+const NARROW_LEFT: Record<City, number> = { nanjing: 136, paris: 168, shanghai: NARROW_PEARL_CENTRE - PEARL_X }
+
+/** Where the figure is drawn: the sim's x, or in the narrow layout the same run-in progress toward the nearer tower. */
+export function figureDrawX(x: number, narrow: boolean): number {
+  if (!narrow) return x
+  return FIGURE_X + (x - FIGURE_X) * (NARROW_ARRIVE_X - FIGURE_X) / (ARRIVE_X - FIGURE_X)
+}
 function landmark(city: City, narrow = false): Extract<Layer, { kind: 'landmark' }> {
   return { kind: 'landmark', city, x: (narrow ? NARROW_LEFT : LANDMARK_LEFT)[city], y: FAR_BANK - LANDMARKS[city].rows.length }
 }
@@ -52,7 +62,7 @@ export function layersFor(s: RunnerState, narrow = false): Layer[] {
   }
   layers.push({ kind: 'ground', offset: s.distance })
   for (const entity of s.entities) if (!entity.taken) layers.push({ kind: 'entity', entity })
-  layers.push({ kind: 'figure', scale: figureScaleAt(s.t), frame: s.frame, x: s.x, y: s.y, blink: s.t < s.stumbleUntil,
+  layers.push({ kind: 'figure', scale: figureScaleAt(s.t), frame: s.frame, x: figureDrawX(s.x, narrow), y: s.y, blink: s.t < s.stumbleUntil,
     levelUp: figureScaleAt(s.t) !== figureScaleAt(Math.max(0, s.t - 0.3)), aura: s.aura })
   return layers
 }

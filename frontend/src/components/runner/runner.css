@@ -67,7 +67,7 @@
 .runner-reduced .runner-stage { height: 36svh; }
 .runner-reduced .runner-end { margin: 0 auto 40px; }
 @media (max-width: 768px) and (orientation: portrait) {
-  .runner-stage { height: 55svh; } /* room under the 40svh scene for the start hint */
+  .runner-stage { height: 60svh; } /* room around the 45svh scene for the year and the start hint */
   .runner-hud { top: calc(50% - 100 * var(--px) - 8px); }
   .runner-identity { padding: 28px 20px; }
   .runner-identity p { font-size: 14px; }

@@ -4,11 +4,13 @@ import RunnerIntro from './RunnerIntro'
 
 const END_COPY = 'ai research engineer, post-training, agents, music'
 let reduced = false
+let coarse = false
 
 beforeEach(() => {
   reduced = false
+  coarse = false
   vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: reduced && query.includes('reduce'), media: query,
+    matches: (reduced && query.includes('reduce')) || (coarse && query.includes('coarse')), media: query,
     addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {},
   }))
   vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => setTimeout(() => cb(performance.now()), 16) as unknown as number)
@@ -130,4 +132,19 @@ it('does not run a frame loop before the first input', async () => {
   act(() => { fireEvent.keyDown(document.body, { key: ' ', code: 'Space' }) })
   await act(async () => { await new Promise(r => setTimeout(r, 50)) })
   expect(raf).toHaveBeenCalled()
+})
+
+it('starts on a tap anywhere on the page, but not on the controls', () => {
+  render(<RunnerIntro />)
+  act(() => { fireEvent.pointerDown(screen.getByRole('button', { name: /EN|中/ }), { button: 0 }) })
+  expect(hint()).toBeInTheDocument()
+  act(() => { fireEvent.pointerDown(screen.getByRole('main'), { button: 0 }) })
+  expect(hint()).not.toBeInTheDocument()
+})
+
+it('asks touch-only devices to tap, not press Space', () => {
+  coarse = true
+  render(<RunnerIntro />)
+  expect(screen.getByText('tap to run')).toBeInTheDocument()
+  expect(hint()).not.toBeInTheDocument()
 })

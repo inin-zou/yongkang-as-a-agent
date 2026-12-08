@@ -16,7 +16,7 @@ export default function RunnerIntro() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const hudRef = useRef<HTMLSpanElement>(null)
   const skipRef = useRef<HTMLAnchorElement>(null)
-  const stageRef = useRef<HTMLDivElement>(null)
+  const pageRef = useRef<HTMLElement>(null)
   const state = useRef(createState())
   const pendingJump = useRef(false)
   const language = useRef(0)
@@ -25,6 +25,8 @@ export default function RunnerIntro() {
   const [started, setStarted] = useState(false)
   const [ended, setEnded] = useState(false)
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // Touch-only devices have no Space bar to press.
+  const [touch] = useState(() => window.matchMedia('(hover: none) and (pointer: coarse)').matches)
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -42,7 +44,8 @@ export default function RunnerIntro() {
       canvas.style.width = `${GRID_W * scale}px`
       canvas.style.height = `${GRID_H * scale}px`
       view.current = { portrait, scale }
-      canvas.style.left = portrait ? `${Math.min(0, w * 0.12 - state.current.x * scale)}px` : `${(w - GRID_W * scale) / 2}px`
+      // Portrait crops to the figure and the narrow layout's landmarks (render.ts).
+      canvas.style.left = portrait ? `${Math.min(0, w * 0.12 - FIGURE_X * scale)}px` : `${(w - GRID_W * scale) / 2}px`
       canvas.parentElement?.style.setProperty('--px', `${scale}px`)
     }
     resize()
@@ -68,10 +71,7 @@ export default function RunnerIntro() {
       last = now
       step(state.current, elapsed, { jump: pendingJump.current })
       pendingJump.current = false
-      const { portrait, scale } = view.current
-      if (ctx) drawLayers(ctx, layersFor(state.current, portrait))
-      // Phone portrait: the view follows the figure when it runs on to the tower.
-      if (portrait && state.current.x !== FIGURE_X) canvas.style.left = `${Math.min(0, window.innerWidth * 0.12 - state.current.x * scale)}px`
+      if (ctx) drawLayers(ctx, layersFor(state.current, view.current.portrait))
       const label = `${yearAt(state.current.t)} · ${CITIES[cityAt(state.current.t)][language.current]}`
       if (hudRef.current && hudRef.current.textContent !== label) hudRef.current.textContent = label
       if (state.current.done) { setEnded(true); return }
@@ -97,14 +97,19 @@ export default function RunnerIntro() {
       if (space) event.preventDefault()
       if (!event.repeat) jump()
     }
-    // Any primary-button tap on the stage runs, including on the hint ("tap to run").
-    const stage = stageRef.current
-    const pointerdown = (event: PointerEvent) => { if (event.button === 0) jump() }
+    // Any primary-button tap on the page runs (on a phone the stage is only part
+    // of the screen), except on the controls.
+    const page = pageRef.current
+    const pointerdown = (event: PointerEvent) => {
+      if (event.button !== 0) return
+      if (event.target instanceof Element && event.target.closest('a, button')) return
+      jump()
+    }
     window.addEventListener('keydown', keydown)
-    stage?.addEventListener('pointerdown', pointerdown)
+    page?.addEventListener('pointerdown', pointerdown)
     return () => {
       window.removeEventListener('keydown', keydown)
-      stage?.removeEventListener('pointerdown', pointerdown)
+      page?.removeEventListener('pointerdown', pointerdown)
     }
   }, [ended, reduced])
 
@@ -114,7 +119,7 @@ export default function RunnerIntro() {
     setLang(next)
     if (hudRef.current) hudRef.current.textContent = `${yearAt(state.current.t)} · ${CITIES[cityAt(state.current.t)][next]}`
   }
-  return <main className={`runner-page${reduced ? ' runner-reduced' : ''}`}>
+  return <main ref={pageRef} className={`runner-page${reduced ? ' runner-reduced' : ''}`}>
     <nav className="runner-controls" aria-label="Intro controls">
       <button type="button" aria-label="EN / 中" onClick={event => {
         toggle()
@@ -130,12 +135,12 @@ export default function RunnerIntro() {
           if ((ended || reduced) && event.key === ' ') { event.preventDefault(); event.currentTarget.click() }
         }}>{lang ? '跳过 →' : 'skip →'}</a>
     </nav>
-    {(!ended || reduced) && <div className="runner-stage" ref={stageRef}>
+    {(!ended || reduced) && <div className="runner-stage">
       <canvas ref={canvasRef} width={GRID_W} height={GRID_H} role="img"
         aria-label="A pixel runner: Yongkang grows up in Nanjing, moves to Paris, then Shanghai." />
       {!ended && !reduced && <>
         <span className="runner-hud" ref={hudRef}>{'1999 · NANJING'}</span>
-        {!started && <p className="runner-hint">{lang ? '按空格 / 点击 开始' : 'press space / tap to run'}</p>}
+        {!started && <p className="runner-hint">{touch ? (lang ? '点击 开始' : 'tap to run') : lang ? '按空格 / 点击 开始' : 'press space / tap to run'}</p>}
       </>}
     </div>}
     {(ended || reduced) && <EndCard />}

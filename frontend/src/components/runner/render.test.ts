@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { layersFor, type Layer } from './render'
-import { createState, type RunnerState } from './sim'
+import { figureDrawX, layersFor, NARROW_PEARL_CENTRE, type Layer } from './render'
+import { ARRIVE_X, createState, FIGURE_X, type RunnerState } from './sim'
+import { LANDMARKS, PEARL_X } from './sprites'
 
 const at = (t: number, patch: Partial<RunnerState> = {}): RunnerState => ({ ...createState(), started: true, t, ...patch })
 const kinds = (layers: Layer[]) => layers.map(l => l.kind)
@@ -50,5 +51,27 @@ describe('layersFor', () => {
     expect(figure(layersFor(at(3))).levelUp).toBe(false)
     expect(figure(layersFor(at(6.1))).scale).toBe(1.4)
     expect(figure(layersFor(at(30))).scale).toBe(2)
+  })
+
+  it('brings every landmark into the phone-portrait crop, Shanghai included', () => {
+    // Portrait shows roughly grid x 40–270 (390×844).
+    for (const t of [10, 30, 50]) {
+      const place = landmark(layersFor(at(t), true))!
+      expect(place.x, String(t)).toBeGreaterThanOrEqual(100)
+      expect(place.x, String(t)).toBeLessThan(200)
+    }
+    const shanghai = landmark(layersFor(at(50), true))!
+    expect(shanghai.x + PEARL_X).toBe(NARROW_PEARL_CENTRE)
+    expect(shanghai.y + LANDMARKS.shanghai.rows.length).toBeLessThanOrEqual(170)
+  })
+
+  it('in portrait the figure still runs in and stops at the tower\'s foot', () => {
+    expect(figureDrawX(FIGURE_X, true)).toBe(FIGURE_X)
+    const stop = figureDrawX(ARRIVE_X, true)
+    const wide = landmark(layersFor(at(50)))!
+    // Same gap to the tower as on a wide screen.
+    expect(NARROW_PEARL_CENTRE - stop).toBeCloseTo(wide.x + PEARL_X - ARRIVE_X)
+    expect(figure(layersFor(at(56, { x: ARRIVE_X }), true)).x).toBeCloseTo(stop)
+    expect(figure(layersFor(at(56, { x: ARRIVE_X }))).x).toBe(ARRIVE_X)
   })
 })
