@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal site of Yongkang ZOU, an AI Engineer in Shanghai. A scroll-driven journey intro (`/`) leads into a quiet paper "open document": a file-tree index on the left (SOUL.md, MEMORY.md, MUSIC.md, MORE / ARCHIVE, ADMIN.md) and plain editorial pages on the right. Live at **https://yongkang.dev**. Public repo at **https://github.com/inin-zou/yongkang-as-a-agent**. The previous dark "note app" design is preserved on the `archive-design` branch.
+Personal site of Yongkang ZOU, an AI Engineer in Shanghai. A short pixel runner intro (`/`, Nanjing → Paris → Shanghai) leads into a quiet paper "open document": a file-tree index on the left (SOUL.md, MEMORY.md, MUSIC.md, MORE / ARCHIVE, ADMIN.md) and plain editorial pages on the right. Live at **https://yongkang.dev**. Public repo at **https://github.com/inin-zou/yongkang-as-a-agent**. The previous dark "note app" design is preserved on the `archive-design` branch.
 
 ## Commands
 
@@ -50,7 +50,7 @@ git push origin main
   - `repository/`: `SupabaseRepository` split per area (`supabase_posts.go`, `supabase_skills.go`, …); `EmbeddedRepository` (`embed.FS` from `backend/data/*.json`); `JSONRepository` (dev, `DATA_DIR`). `WithFallback(primary, fallback)` is the single "Supabase first, embedded JSON on error / empty / nil" rule; it logs primary failures by operation only. Reads Supabase doesn't serve return `ErrNotSupported` and fall back silently.
 - **Vercel:** `vercel.json` rewrites `/api/*` to `api/index.go` and everything else to `/index.html` (SPA fallback).
 
-**React frontend** (`frontend/`): React 19, Vite, TanStack Query, react-router 7, GSAP (intro), Tailwind v4 via `@tailwindcss/vite`. Vite proxies `/api` to the backend in dev.
+**React frontend** (`frontend/`): React 19, Vite, TanStack Query, react-router 7, Canvas 2D (intro), Tailwind v4 via `@tailwindcss/vite`. Vite proxies `/api` to the backend in dev.
 
 - **Routing** (`App.tsx`): `/` is the pixel runner intro (`components/runner/RunnerIntro`). `/files/:tab/:item/:sub` renders `components/doc/DocumentLayout` (top bar, directory, breadcrumb, footer, player bar) around lazy `{Name}Page.tsx` (`soul`, `skill`, `memory`, `contact`, `music`, `admin`). `retryImport` reloads once on stale chunks. Old URLs redirect (`/files/soul/journey`, `/files/soul/projects`, `/files/skill/resume`, …).
 - **API layer:** `lib/api/request.ts` is the only `fetch` wrapper: `/api` base, `?_t=timestamp` on every request (CDN cache busting, required), JSON/FormData bodies, `Authorization: Bearer`, `ApiError` with status. Endpoints are grouped in `lib/api/*.ts` and re-exported from `lib/api/index.ts`.

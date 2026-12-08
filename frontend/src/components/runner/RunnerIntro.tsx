@@ -15,6 +15,7 @@ export default function RunnerIntro() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const hudRef = useRef<HTMLSpanElement>(null)
   const skipRef = useRef<HTMLAnchorElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const state = useRef(createState())
   const pendingJump = useRef(false)
   const language = useRef(0)
@@ -95,12 +96,14 @@ export default function RunnerIntro() {
       if (space) event.preventDefault()
       if (!event.repeat) jump()
     }
-    const canvas = canvasRef.current
+    // Any primary-button tap on the stage runs, including on the hint ("tap to run").
+    const stage = stageRef.current
+    const pointerdown = (event: PointerEvent) => { if (event.button === 0) jump() }
     window.addEventListener('keydown', keydown)
-    canvas?.addEventListener('pointerdown', jump)
+    stage?.addEventListener('pointerdown', pointerdown)
     return () => {
       window.removeEventListener('keydown', keydown)
-      canvas?.removeEventListener('pointerdown', jump)
+      stage?.removeEventListener('pointerdown', pointerdown)
     }
   }, [ended, reduced])
 
@@ -112,14 +115,22 @@ export default function RunnerIntro() {
   }
   return <main className={`runner-page${reduced ? ' runner-reduced' : ''}`}>
     <nav className="runner-controls" aria-label="Intro controls">
-      <button type="button" aria-label="EN / 中" onClick={toggle}>{lang ? '中 / EN' : 'EN / 中'}</button>
-      <a ref={skipRef} href="/files/soul" onClick={event => { event.preventDefault(); setEnded(true) }}
+      <button type="button" aria-label="EN / 中" onClick={event => {
+        toggle()
+        // A mouse click leaves focus on the button, where Space would toggle again
+        // instead of running; keyboard activation (detail 0) keeps focus.
+        if (event.detail > 0) event.currentTarget.blur()
+      }}>{lang ? '中 / EN' : 'EN / 中'}</button>
+      <a ref={skipRef} href="/files/soul" onClick={event => {
+        // While the run is live, skip shows the end card; after that it is a plain link.
+        if (!ended && !reduced) { event.preventDefault(); setEnded(true) }
+      }}
         onKeyDown={event => {
-          if ((ended || reduced) && event.key === ' ') { event.preventDefault(); setEnded(true) }
+          if ((ended || reduced) && event.key === ' ') { event.preventDefault(); event.currentTarget.click() }
         }}>{lang ? '跳过 →' : 'skip →'}</a>
     </nav>
-    {(!ended || reduced) && <div className="runner-stage">
-      <canvas ref={canvasRef} width={GRID_W} height={GRID_H}
+    {(!ended || reduced) && <div className="runner-stage" ref={stageRef}>
+      <canvas ref={canvasRef} width={GRID_W} height={GRID_H} role="img"
         aria-label="A pixel runner: Yongkang grows up in Nanjing, moves to Paris, then Shanghai." />
       {!ended && !reduced && <>
         <span className="runner-hud" ref={hudRef}>{'1999 · NANJING'}</span>

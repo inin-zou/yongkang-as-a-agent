@@ -53,4 +53,12 @@ test.describe('pixel runner intro', () => {
     const year = Number((await hud.textContent())?.match(/\d{4}/)?.[0])
     expect(year).toBeGreaterThanOrEqual(2021)
   })
+  test('phone portrait shows the whole start hint', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    const hintBox = await page.getByText('press space / tap to run').boundingBox()
+    const stageBox = await page.locator('.runner-stage').boundingBox()
+    expect(hintBox && stageBox).toBeTruthy()
+    expect(hintBox!.y + hintBox!.height).toBeLessThanOrEqual(stageBox!.y + stageBox!.height)
+  })
 })

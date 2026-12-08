@@ -73,3 +73,40 @@ it('switches labels between English and Chinese', () => {
   expect(screen.getByText(/南京/)).toBeInTheDocument()
   expect(screen.getByText('按空格 / 点击 开始')).toBeInTheDocument()
 })
+
+it('lets skip navigate once the end card shows (reduced motion)', () => {
+  reduced = true
+  render(<RunnerIntro />)
+  const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+  act(() => { screen.getByRole('link', { name: /skip/ }).dispatchEvent(click) })
+  expect(click.defaultPrevented).toBe(false)
+})
+
+it('lets a second skip navigate after the first showed the card', () => {
+  render(<RunnerIntro />)
+  act(() => { fireEvent.click(screen.getByRole('link', { name: /skip/ })) })
+  const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+  act(() => { screen.getByRole('link', { name: /skip/ }).dispatchEvent(click) })
+  expect(click.defaultPrevented).toBe(false)
+})
+
+it('releases focus from the language toggle after a mouse click, so Space runs', () => {
+  render(<RunnerIntro />)
+  const toggle = screen.getByRole('button', { name: /EN|中/ })
+  toggle.focus()
+  act(() => { fireEvent.click(toggle, { detail: 1 }) })
+  expect(document.activeElement).not.toBe(toggle)
+  act(() => { fireEvent.keyDown(document.body, { key: ' ', code: 'Space' }) })
+  expect(screen.queryByText('按空格 / 点击 开始')).not.toBeInTheDocument()
+})
+
+it('exposes the canvas as an image with the story as its name', () => {
+  render(<RunnerIntro />)
+  expect(screen.getByRole('img', { name: /pixel runner/i })).toBeInTheDocument()
+})
+
+it('starts on a tap anywhere on the stage, including the hint', () => {
+  render(<RunnerIntro />)
+  act(() => { fireEvent.pointerDown(hint()!, { button: 0 }) })
+  expect(hint()).not.toBeInTheDocument()
+})
