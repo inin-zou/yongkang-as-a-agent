@@ -110,3 +110,24 @@ it('starts on a tap anywhere on the stage, including the hint', () => {
   act(() => { fireEvent.pointerDown(hint()!, { button: 0 }) })
   expect(hint()).not.toBeInTheDocument()
 })
+
+it('ignores Space with Ctrl, Alt or Cmd held', () => {
+  render(<RunnerIntro />)
+  for (const mod of ['ctrlKey', 'altKey', 'metaKey']) {
+    const event = new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true, [mod]: true })
+    act(() => { document.body.dispatchEvent(event) })
+    expect(event.defaultPrevented).toBe(false)
+  }
+  expect(hint()).toBeInTheDocument()
+})
+
+it('does not run a frame loop before the first input', async () => {
+  const raf = vi.fn((cb: FrameRequestCallback) => setTimeout(() => cb(performance.now()), 16) as unknown as number)
+  vi.stubGlobal('requestAnimationFrame', raf)
+  render(<RunnerIntro />)
+  await act(async () => { await new Promise(r => setTimeout(r, 100)) })
+  expect(raf).not.toHaveBeenCalled()
+  act(() => { fireEvent.keyDown(document.body, { key: ' ', code: 'Space' }) })
+  await act(async () => { await new Promise(r => setTimeout(r, 50)) })
+  expect(raf).toHaveBeenCalled()
+})

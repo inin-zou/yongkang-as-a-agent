@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_TITLE, usePageMeta } from '../../lib/seo'
 import EndCard from './EndCard'
+import { viewScale } from './layout'
 import { drawLayers, drawStatic, layersFor } from './render'
 import { cityAt, yearAt, type City } from './script'
 import { createState, FIGURE_X, GRID_H, GRID_W, step } from './sim'
@@ -37,11 +38,7 @@ export default function RunnerIntro() {
     if (!canvas) return
     const resize = () => {
       const w = window.innerWidth, h = window.innerHeight
-      const portrait = w <= 768 && h > w && !reduced
-      // Fill the width; leave room above and below for the HUD and the hint.
-      const fit = Math.min(w / GRID_W, h * (reduced ? 0.36 : 0.8) / GRID_H)
-      // Portrait keeps the figure and landmark centre visible; outer scenery crops.
-      const scale = portrait ? h * 0.4 / GRID_H : fit
+      const { portrait, scale } = viewScale(w, h, window.devicePixelRatio || 1, reduced)
       canvas.style.width = `${GRID_W * scale}px`
       canvas.style.height = `${GRID_H * scale}px`
       view.current = { portrait, scale }
@@ -62,6 +59,8 @@ export default function RunnerIntro() {
       return
     }
     if (ctx) drawLayers(ctx, layersFor(state.current, view.current.portrait))
+    // Nothing moves before the first input: draw once and wait.
+    if (!started) return
     let raf = 0
     let last: number | undefined
     const frame = (now: number) => {
@@ -80,7 +79,7 @@ export default function RunnerIntro() {
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [ended, reduced])
+  }, [ended, reduced, started])
 
   useEffect(() => {
     if (ended || reduced) return
@@ -88,6 +87,8 @@ export default function RunnerIntro() {
     const keydown = (event: KeyboardEvent) => {
       const space = event.code === 'Space' || event.key === ' '
       if (!space && event.key !== 'ArrowUp') return
+      // Leave shortcuts alone (Ctrl+Space switches input source on macOS).
+      if (event.ctrlKey || event.altKey || event.metaKey) return
       const control = event.target instanceof Element ? event.target.closest('a, button, input, textarea, select, [contenteditable="true"]') : null
       if (control) {
         if (space && control === skipRef.current && !event.repeat) { event.preventDefault(); setEnded(true) }
