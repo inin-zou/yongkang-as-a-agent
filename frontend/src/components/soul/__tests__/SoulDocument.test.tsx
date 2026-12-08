@@ -136,6 +136,10 @@ describe('SOUL pages', () => {
     }
     expect(screen.getByText(/Research Engineer, Post-Training at MX AI Lab\./)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'MX AI Lab' })).not.toBeInTheDocument()
+    // Three lines: role, past roles, music.
+    const intro = container.querySelector('.soul-previously')!
+    expect(intro.querySelectorAll('br')).toHaveLength(2)
+    expect(intro.innerHTML).toMatch(/Mozart AI<\/a>\.<br>I also make music as <strong>inhibitor<\/strong>\./)
     expect(screen.queryByRole('link', { name: 'JOURNEY' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'In progress' })).not.toBeInTheDocument()
   })

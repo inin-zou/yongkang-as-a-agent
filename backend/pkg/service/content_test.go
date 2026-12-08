@@ -43,7 +43,7 @@ func TestBodyProfile(t *testing.T) {
 		`<a href="https://github.com/inin-zou/Clio">Clio</a>`,
 		`<a href="/files/memory/technical/voice">Voice &lt;agents&gt;</a> (2026-03-01)`,
 		"MSc Computer Science",
-		"<p>Research Engineer, Post-Training at MX AI Lab.<br>Previously at Epiminds and Mozart AI.",
+		"<p>Research Engineer, Post-Training at MX AI Lab.<br>Previously at Epiminds and Mozart AI.<br>I also make music as inhibitor.</p>",
 		"<li>MX AI Lab — Research Engineer, 2026</li>", // no URL: no link
 		`<a href="https://epiminds.com/">Epiminds</a> — Founding AI Engineer`,
 		`<a href="mailto:yongkang.zou.ai@gmail.com">`,
@@ -130,6 +130,7 @@ func TestLLMs(t *testing.T) {
 		"- [Voice <agents>](https://yongkang.dev/files/memory/technical/voice) (2026-03-01): Latency notes.",
 		"## Optional",
 		"- Research Engineer at MX AI Lab, 2026\n",
+		"Previously at Epiminds and Mozart AI.\nI also make music as inhibitor.\n",
 		"- Founding AI Engineer at [Epiminds](https://epiminds.com/), 2026",
 	} {
 		if !strings.Contains(out, want) {

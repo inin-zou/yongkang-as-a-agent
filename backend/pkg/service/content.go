@@ -23,7 +23,8 @@ import (
 const (
 	profileEmail     = "yongkang.zou.ai@gmail.com"
 	profileRole      = "Research Engineer, Post-Training at MX AI Lab."
-	profilePast      = "Previously at Epiminds and Mozart AI. I also make music as inhibitor."
+	profilePast      = "Previously at Epiminds and Mozart AI."
+	profileMusic     = "I also make music as inhibitor."
 	profileEducation = "MSc Computer Science · Université Paris Dauphine–PSL"
 	profileOrigin    = "From Nanjing to France, from economics to computer science."
 )
@@ -206,7 +207,7 @@ func (s *SEOService) writeProfile(d *htmlDoc) {
 	for _, p := range soul.Bio {
 		d.el("p", p)
 	}
-	d.raw("<p>" + esc(profileRole) + "<br>" + esc(profilePast) + "</p>\n")
+	d.raw("<p>" + esc(profileRole) + "<br>" + esc(profilePast) + "<br>" + esc(profileMusic) + "</p>\n")
 	d.el("p", "Currently: "+soul.Currently)
 	if hackathons, err := s.content.GetHackathons(); err == nil && len(hackathons) > 0 {
 		d.el("p", fmt.Sprintf("%d hackathons, %d wins.", len(hackathons), hackathonWins(hackathons)))
@@ -441,6 +442,7 @@ func (s *SEOService) LLMs() []byte {
 	}
 	line("%s", profileRole)
 	line("%s", profilePast)
+	line("%s", profileMusic)
 	line("")
 	line("- Currently: %s", soul.Currently)
 	if hackathons, err := s.content.GetHackathons(); err == nil && len(hackathons) > 0 {
