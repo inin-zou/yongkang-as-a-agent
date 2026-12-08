@@ -276,13 +276,9 @@ func (s *SEOService) writeExperience(d *htmlDoc) {
 	sort.SliceStable(experience, func(i, j int) bool { return experience[i].StartDate > experience[j].StartDate })
 	d.el("h1", "Experience — Yongkang Zou")
 	for _, e := range experience {
-		end := e.EndDate
-		if end == "" {
-			end = "Present"
-		}
 		d.raw("<article>\n")
 		d.el("h2", e.Role+" — "+e.Company)
-		d.el("p", strings.Join(nonEmpty(e.Location, e.StartDate+" – "+end), " · "))
+		d.el("p", strings.Join(nonEmpty(e.Location, yearRange(e.StartDate, e.EndDate)), " · "))
 		if e.SkillAssembled != "" {
 			d.el("p", e.SkillAssembled)
 		}
@@ -395,6 +391,20 @@ func (s *SEOService) writePost(d *htmlDoc, category, slug string) {
 		d.raw("\n</article>\n")
 		return
 	}
+}
+
+// yearRange shows a YYYY-MM date range as years only, like ExperienceBlock:
+// "2024", "2025 — 2026" or "2025 — Present".
+func yearRange(start, end string) string {
+	from, _, _ := strings.Cut(start, "-")
+	to := "Present"
+	if end != "" {
+		to, _, _ = strings.Cut(end, "-")
+	}
+	if from == to {
+		return from
+	}
+	return from + " — " + to
 }
 
 func nonEmpty(values ...string) []string {

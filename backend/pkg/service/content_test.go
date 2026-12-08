@@ -58,6 +58,18 @@ func TestBodyProfile(t *testing.T) {
 	}
 }
 
+func TestYearRange(t *testing.T) {
+	for _, tc := range []struct{ start, end, want string }{
+		{"2024-04", "2024-10", "2024"},
+		{"2025-05", "2026-01", "2025 — 2026"},
+		{"2025-03", "", "2025 — Present"},
+	} {
+		if got := yearRange(tc.start, tc.end); got != tc.want {
+			t.Errorf("yearRange(%q, %q) = %q, want %q", tc.start, tc.end, got, tc.want)
+		}
+	}
+}
+
 func TestBodyPages(t *testing.T) {
 	s := NewSEOService(contentFake)
 	for _, tc := range []struct {
@@ -65,7 +77,7 @@ func TestBodyPages(t *testing.T) {
 		want []string
 		not  []string
 	}{
-		{"/files/skill/experience", []string{"<h2>AI Engineer — New &amp; Co</h2>", "Paris · 2025-03 – Present", "<li>Built models</li>"}, nil},
+		{"/files/skill/experience", []string{"<h2>AI Engineer — New &amp; Co</h2>", "Paris · 2025 — Present", "<li>Built models</li>"}, nil},
 		{"/files/skill/hackathons", []string{"4 hackathons, 2 wins.", `2026.09 · Privacy Hack (Paris, France) — <a href="https://github.com/x/hud">HUD</a> — Agentic AI track winner`, "KernelGen (remote)"}, nil},
 		{"/files/skill", []string{"<h2>Agent Orchestration</h2>", "LangGraph, MCP, LiveKit", "Used in: BuzzLab"}, nil},
 		{"/files/memory", []string{"Voice &lt;agents&gt;", "Game &#34;Jam&#34; &lt;Edition&gt;", "Latency notes."}, []string{"Old note"}},
