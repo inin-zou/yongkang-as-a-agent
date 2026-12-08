@@ -47,14 +47,14 @@ It is **a playable title sequence**, about 55 seconds, not a game to beat. Every
 | City | Duration | Year counter | Landmark (fixed) | Obstacles | Collectibles |
 |---|---|---|---|---|---|
 | Nanjing | ~20 s | 1999 → 2018 (leaves for France in 2018) | Jiangnan water town: Qinhuai river / Fuzimiao gate and eaves | steps, railings, lanterns; the big one is the **2017 gaokao** paper stack, then a short calm stretch to 2018 | knowledge icons (book, abacus, ABC, π…) — each one makes an aura around the figure brighter |
-| Paris | ~20 s | 2018 → 2026 | Eiffel Tower, with a small music note beside it (decoration only, the inhibitor nod) | first half economics (textbooks, curves); at the turn a jump where a textbook becomes the Transformer paper; second half bugs / errors | hackathon trophies, wins vs. others visually different |
+| Paris | ~20 s | 2018 → 2026 | Eiffel Tower, with a small music note beside it (decoration only, the inhibitor nod) | first half economics (textbooks, curves); at the turn a jump where a textbook becomes the Transformer paper; second half bugs / errors | 6–8 hackathon trophies, written into the script (some gold = wins, some grey = took part); no count shown |
 | Shanghai | ~10 s | stays at 2026 | the Bund with the Oriental Pearl Tower | few or none | none ("just started") |
 
 **Growing up in Nanjing.** The figure grows in steps, not continuously: 1× (1999), 1.5× (2005), 2× (2012), final size from 2017 (2.5× or 3×; builder picks what reads best), with a small "level-up" blink at each step. It keeps the final size in Paris and Shanghai. Obstacles in Nanjing scale with it so every jump stays fair.
 
 **City changes.** Between cities (~2 s each) the background tears into horizontal bands and re-forms as the next city's landmark — the pixel-stretch motif from the current intro (04 Cross). The foreground keeps running; the figure never stops.
 
-**Aura and trophies carry over.** The aura earned in Nanjing stays on the figure; trophies collected in Paris show as a small count under the year (e.g. `🏆 6`).
+**Aura carries over.** The aura earned in Nanjing stays on the figure. Trophies are only things to grab; the HUD never shows a trophy count.
 
 **Ending.** In Shanghai the counter stops at `2026 · SHANGHAI`. The figure runs up to the Oriental Pearl Tower and stops. The scene then collapses into the existing "08 Now" end card: rules, `yongkang zou`, `ai research engineer, post-training, agents, music` (owner's wording, replaces `ai engineer. agents, voice, and music.`), `explore my work →` (link to `/files/soul`).
 
@@ -81,7 +81,7 @@ Source of truth: the SVG in `frontend/src/components/doc/DocumentLayout.tsx:76` 
 - Stumble, never die. No endless mode. Ends at the Oriental Pearl Tower, then the existing 08 end card.
 - Per city: fixed landmark silhouette (Jiangnan water town / Eiffel Tower / Bund + Oriental Pearl), background otherwise mostly transparent paper with clouds.
 - Figure grows up during Nanjing, then fixed size.
-- Collectibles: Nanjing knowledge icons / aura; Paris hackathon trophies; Shanghai nothing.
+- Collectibles: Nanjing knowledge icons / aura; Paris a few hard-coded hackathon trophies, no count shown; Shanghai nothing.
 - A small decorative music note beside the Eiffel Tower.
 - End card subtitle: `ai research engineer, post-training, agents, music`.
 - Gaokao in 2017; left for France in 2018 (the Nanjing → Paris tear happens at 2018).
@@ -93,7 +93,7 @@ Source of truth: the SVG in `frontend/src/components/doc/DocumentLayout.tsx:76` 
 - **Level is a fixed script, not random.** A table keyed by time/year places every obstacle, collectible, growth step and transition, so everyone sees the same story and timings are testable.
 - **Waits for the first input** before running (hint on screen). No autoplay of the run.
 - **Economics → AI turn at 2022** in the Paris timeline (MSc CS / Paris-Saclay 2022–2023).
-- **Trophies come from the real hackathons data** (`hackathons` via the existing API/query keys), placed by year in the Paris stretch; wins (result not matching `/finalist/i`, same rule as `HackathonsView`) look different from the rest. If the data isn't loaded when the run starts (slow or failed fetch), the run has no trophies and the trophy count stays hidden; the run itself never waits on the network. Builder may thin out the placement visually if 29 in 20 s is too dense, but the count shown must be the real one collected.
+- **Trophies are hard-coded** (owner's call): 6–8 placed in the script in Paris after 2022, a mix of gold (wins) and grey (took part). No fetch, no count in the HUD.
 - **Labels in English with the existing EN/中 toggle** (`NANJING / 南京` etc.), as the current intro does.
 - **Reduced motion** (`prefers-reduced-motion: reduce`): no run. Show a static frame with the three landmark silhouettes on one horizon and the figure, plus the end card and skip — mirrors today's `StaticIntro`.
 - **Phone**: tap to jump; portrait crops around the figure with the landmark kept in view; game area keeps a fixed logical resolution (e.g. 480×160 or similar pixel grid) scaled up by whole steps where possible.
