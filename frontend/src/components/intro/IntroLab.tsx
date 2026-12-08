@@ -574,7 +574,8 @@ function AnimatedIntro() {
 }
 
 export default function IntroLab() {
-  usePageMeta({ title: DEFAULT_TITLE, path: '/' })
+  // Same profile as SOUL.md, so the intro credits that page as canonical.
+  usePageMeta({ title: DEFAULT_TITLE, path: '/files/soul' })
   // Default to static content until the client-side media setup runs. React
   // state changes only with the preference; per-frame updates stay in refs.
   const [reduced, setReduced] = useState(true)

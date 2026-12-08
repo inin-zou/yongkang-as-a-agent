@@ -109,7 +109,8 @@ func (s *SEOService) Resolve(path string) PageResolution {
 
 	switch {
 	case path == "/":
-		return ok(page("Yongkang Zou — AI Engineer", "", "/"))
+		// The journey intro shows the same profile as SOUL.md: credit that page.
+		return ok(page("Yongkang Zou — AI Engineer", "", "/files/soul"))
 	case path == "/lab/intro":
 		meta := page("Journey — Yongkang Zou", "", path)
 		meta.NoIndex = true
@@ -347,7 +348,7 @@ func (s *SEOService) Sitemap() ([]byte, error) {
 	}
 
 	fixed := []string{
-		"/", "/files/soul", "/files/soul/graph", "/files/soul/commits",
+		"/files/soul", "/files/soul/graph", "/files/soul/commits",
 		"/files/memory", "/files/memory/guestbook",
 		"/files/music",
 		"/files/skill", "/files/skill/experience", "/files/skill/hackathons",

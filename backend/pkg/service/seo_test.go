@@ -140,6 +140,13 @@ func TestTruncate(t *testing.T) {
 	}
 }
 
+func TestRootCanonicalIsSoul(t *testing.T) {
+	res := NewSEOService(seoFake{posts: seoPosts, tracks: seoTracks}).Resolve("/")
+	if res.Status != 200 || res.Meta.Canonical != "https://yongkang.dev/files/soul" {
+		t.Errorf("/: status %d canonical %q, want 200 and the SOUL.md URL", res.Status, res.Meta.Canonical)
+	}
+}
+
 func TestSitemap(t *testing.T) {
 	body, err := NewSEOService(seoFake{posts: seoPosts, tracks: seoTracks}).Sitemap()
 	if err != nil {
@@ -159,7 +166,6 @@ func TestSitemap(t *testing.T) {
 		locs[u.Loc] = u.LastMod
 	}
 	for loc, mod := range map[string]string{
-		"https://yongkang.dev/":                                "",
 		"https://yongkang.dev/files/soul":                      "",
 		"https://yongkang.dev/files/skill/hackathons":          "",
 		"https://yongkang.dev/files/memory/hackathon":          "",
@@ -174,7 +180,7 @@ func TestSitemap(t *testing.T) {
 		}
 	}
 	for loc := range locs {
-		if strings.Contains(loc, "old-note") || strings.Contains(loc, "/files/memory/technical") || strings.Contains(loc, "admin") {
+		if loc == "https://yongkang.dev/" || strings.Contains(loc, "old-note") || strings.Contains(loc, "/files/memory/technical") || strings.Contains(loc, "admin") {
 			t.Errorf("sitemap must not list %s", loc)
 		}
 	}
