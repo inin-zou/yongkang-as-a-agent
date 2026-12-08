@@ -43,7 +43,7 @@ export default function SoulReadmeContent({ bio, currently }: { bio: string[]; c
     <SoulReveal><header id="hero" className="soul-hero soul-readme-hero">
       <h1>Yongkang Zou</h1>
       {bio.map((paragraph, index) => <p className={index === 0 ? 'soul-lead' : 'soul-bio-secondary'} key={index}>{paragraph}</p>)}
-      <p className="soul-previously">Research Engineer at MX AI Lab. Previously at <a href="https://epiminds.com/" target="_blank" rel="noreferrer">Epiminds</a> and <a href="https://mozartai.com/" target="_blank" rel="noreferrer">Mozart AI</a>. I also make music as <strong>inhibitor</strong>.</p>
+      <p className="soul-previously">Research Engineer, Post-Training at MX AI Lab. Previously at <a href="https://epiminds.com/" target="_blank" rel="noreferrer">Epiminds</a> and <a href="https://mozartai.com/" target="_blank" rel="noreferrer">Mozart AI</a>. I also make music as <strong>inhibitor</strong>.</p>
       <p className="document-muted soul-currently">{currently}</p>
       <nav className="soul-social-links" aria-label="Social links"><a href="mailto:yongkang.zou.ai@gmail.com">email</a><a href="https://github.com/inin-zou" target="_blank" rel="noreferrer">github</a><a href="https://linkedin.com/in/yongkang-zou" target="_blank" rel="noreferrer">linkedin</a></nav>
     </header></SoulReveal>

@@ -43,6 +43,7 @@ func TestBodyProfile(t *testing.T) {
 		`<a href="https://github.com/inin-zou/Clio">Clio</a>`,
 		`<a href="/files/memory/technical/voice">Voice &lt;agents&gt;</a> (2026-03-01)`,
 		"MSc Computer Science",
+		"<p>Research Engineer, Post-Training at MX AI Lab. Previously at Epiminds and Mozart AI.",
 		"<li>MX AI Lab — Research Engineer, 2026</li>", // no URL: no link
 		`<a href="https://epiminds.com/">Epiminds</a> — Founding AI Engineer`,
 		`<a href="mailto:yongkang.zou.ai@gmail.com">`,

@@ -22,7 +22,7 @@ import (
 // and selectedWork.tsx. Change them together.
 const (
 	profileEmail     = "yongkang.zou.ai@gmail.com"
-	profilePrevious  = "Research Engineer at MX AI Lab. Previously at Epiminds and Mozart AI. I also make music as inhibitor."
+	profilePrevious  = "Research Engineer, Post-Training at MX AI Lab. Previously at Epiminds and Mozart AI. I also make music as inhibitor."
 	profileEducation = "MSc Computer Science · Université Paris Dauphine–PSL"
 	profileOrigin    = "From Nanjing to France, from economics to computer science."
 )
