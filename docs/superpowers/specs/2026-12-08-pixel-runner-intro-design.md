@@ -77,7 +77,7 @@ Source of truth: the SVG in `frontend/src/components/doc/DocumentLayout.tsx:76` 
 
 - Pixel runner replaces the comic intro at `/`; it tells the story Nanjing → Paris → Shanghai.
 - Canvas 2D, hand-written.
-- Protagonist = the existing blue figure asset.
+- Protagonist: a purpose-drawn pixel figure for the game (owner's change after review, 2026-12-08), keeping the mark's identity: black round head, cobalt blue angular body, similar proportions; hand-drawn run cycle, jump and stumble poses; a separate drawing per growth step (baby → adult); faces right; the final standing pose at the Oriental Pearl Tower echoes the site mark. The site mark itself (top-left, favicon, share card) is unchanged.
 - Stumble, never die. No endless mode. Ends at the Oriental Pearl Tower, then the existing 08 end card.
 - Per city: fixed landmark silhouette (Jiangnan water town / Eiffel Tower / Bund + Oriental Pearl), background otherwise mostly transparent paper with clouds.
 - Figure grows up during Nanjing, then fixed size.

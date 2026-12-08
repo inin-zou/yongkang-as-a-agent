@@ -44,4 +44,18 @@ describe('sprites', () => {
     expect(count(TROPHY.trophyWin, '#')).toBeGreaterThan(count(TROPHY.trophyWin, '+'))
     expect(count(TROPHY.trophy, '+')).toBeGreaterThan(count(TROPHY.trophy, '#'))
   })
+
+  it('redraws the art met at the final scale (2.5×) pixel for pixel, sized like its hitbox there', () => {
+    const final: [ObstacleKind | 'knowledge' | 'trophyWin' | 'trophy', PixelArt][] = [
+      ...(['gaokao', 'textbook', 'curve', 'turn', 'bug', 'error', 'lossSpike'] as const).map(k => [k, OBSTACLES[k]] as [ObstacleKind, PixelArt]),
+      ...KNOWLEDGE.map(k => ['knowledge', k] as ['knowledge', PixelArt]),
+      ['trophyWin', TROPHY.trophyWin], ['trophy', TROPHY.trophy],
+    ]
+    for (const [kind, art] of final) {
+      expect(art.hd, kind).toBeDefined()
+      const hd = art.hd ?? []
+      for (const row of hd) { expect(row.length).toBe(hd[0].length); expect(row).toMatch(/^[.#+]+$/) }
+      expect({ w: hd[0].length, h: hd.length }, kind).toEqual(entitySize(kind, 2.5))
+    }
+  })
 })

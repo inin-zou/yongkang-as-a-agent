@@ -38,6 +38,7 @@ const MemoryPage = lazy(() => retryImport(() => import('./pages/MemoryPage')))
 const ContactPage = lazy(() => retryImport(() => import('./pages/ContactPage')))
 const MusicPage = lazy(() => retryImport(() => import('./pages/MusicPage')))
 const AdminPage = lazy(() => retryImport(() => import('./pages/AdminPage')))
+const RunnerIntro = lazy(() => retryImport(() => import('./components/runner/RunnerIntro')))
 const IntroLab = lazy(() => retryImport(() => import('./components/intro/IntroLab')))
 
 function PageLoader() {
@@ -80,7 +81,7 @@ function TabRouter() {
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <Suspense fallback={<PageLoader />}><IntroLab /></Suspense>,
+    element: <Suspense fallback={<PageLoader />}><RunnerIntro /></Suspense>,
   },
   {
     path: '/files',

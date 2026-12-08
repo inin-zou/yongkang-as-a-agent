@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState } from 'react'
+import { DEFAULT_TITLE, usePageMeta } from '../../lib/seo'
+import EndCard from './EndCard'
+import { drawLayers, drawStatic, layersFor } from './render'
+import { cityAt, yearAt, type City } from './script'
+import { createState, FIGURE_X, GRID_H, GRID_W, step } from './sim'
+import './runner.css'
+
+const CITIES: Record<City, readonly [string, string]> = {
+  nanjing: ['NANJING', '南京'], paris: ['PARIS', '巴黎'], shanghai: ['SHANGHAI', '上海'],
+}
+
+export default function RunnerIntro() {
+  usePageMeta({ title: DEFAULT_TITLE, path: '/files/soul' })
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hudRef = useRef<HTMLSpanElement>(null)
+  const skipRef = useRef<HTMLAnchorElement>(null)
+  const state = useRef(createState())
+  const pendingJump = useRef(false)
+  const language = useRef(0)
+  const view = useRef({ portrait: false, scale: 1 })
+  const [lang, setLang] = useState(0)
+  const [started, setStarted] = useState(false)
+  const [ended, setEnded] = useState(false)
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const change = () => setReduced(media.matches)
+    media.addEventListener('change', change)
+    return () => media.removeEventListener('change', change)
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const resize = () => {
+      const w = window.innerWidth, h = window.innerHeight
+      const portrait = w <= 768 && h > w && !reduced
+      // Fill the width; leave room above and below for the HUD and the hint.
+      const fit = Math.min(w / GRID_W, h * (reduced ? 0.36 : 0.8) / GRID_H)
+      // Portrait keeps the figure and landmark centre visible; outer scenery crops.
+      const scale = portrait ? h * 0.4 / GRID_H : fit
+      canvas.style.width = `${GRID_W * scale}px`
+      canvas.style.height = `${GRID_H * scale}px`
+      view.current = { portrait, scale }
+      canvas.style.left = portrait ? `${Math.min(0, w * 0.12 - state.current.x * scale)}px` : `${(w - GRID_W * scale) / 2}px`
+      canvas.parentElement?.style.setProperty('--px', `${scale}px`)
+    }
+    resize()
+    window.addEventListener('resize', resize)
+    return () => window.removeEventListener('resize', resize)
+  }, [reduced, ended])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas || ended) return
+    const ctx = canvas.getContext('2d')
+    if (reduced) {
+      if (ctx) drawStatic(ctx)
+      return
+    }
+    if (ctx) drawLayers(ctx, layersFor(state.current, view.current.portrait))
+    let raf = 0
+    let last: number | undefined
+    const frame = (now: number) => {
+      const elapsed = last === undefined ? 0 : (now - last) / 1000
+      last = now
+      step(state.current, elapsed, { jump: pendingJump.current })
+      pendingJump.current = false
+      const { portrait, scale } = view.current
+      if (ctx) drawLayers(ctx, layersFor(state.current, portrait))
+      // Phone portrait: the view follows the figure when it runs on to the tower.
+      if (portrait && state.current.x !== FIGURE_X) canvas.style.left = `${Math.min(0, window.innerWidth * 0.12 - state.current.x * scale)}px`
+      const label = `${yearAt(state.current.t)} · ${CITIES[cityAt(state.current.t)][language.current]}`
+      if (hudRef.current && hudRef.current.textContent !== label) hudRef.current.textContent = label
+      if (state.current.done) { setEnded(true); return }
+      raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+    return () => cancelAnimationFrame(raf)
+  }, [ended, reduced])
+
+  useEffect(() => {
+    if (ended || reduced) return
+    const jump = () => { pendingJump.current = true; setStarted(true) }
+    const keydown = (event: KeyboardEvent) => {
+      const space = event.code === 'Space' || event.key === ' '
+      if (!space && event.key !== 'ArrowUp') return
+      const control = event.target instanceof Element ? event.target.closest('a, button, input, textarea, select, [contenteditable="true"]') : null
+      if (control) {
+        if (space && control === skipRef.current && !event.repeat) { event.preventDefault(); setEnded(true) }
+        return
+      }
+      if (space) event.preventDefault()
+      if (!event.repeat) jump()
+    }
+    const canvas = canvasRef.current
+    window.addEventListener('keydown', keydown)
+    canvas?.addEventListener('pointerdown', jump)
+    return () => {
+      window.removeEventListener('keydown', keydown)
+      canvas?.removeEventListener('pointerdown', jump)
+    }
+  }, [ended, reduced])
+
+  const toggle = () => {
+    const next = 1 - lang
+    language.current = next
+    setLang(next)
+    if (hudRef.current) hudRef.current.textContent = `${yearAt(state.current.t)} · ${CITIES[cityAt(state.current.t)][next]}`
+  }
+  return <main className={`runner-page${reduced ? ' runner-reduced' : ''}`}>
+    <nav className="runner-controls" aria-label="Intro controls">
+      <button type="button" aria-label="EN / 中" onClick={toggle}>{lang ? '中 / EN' : 'EN / 中'}</button>
+      <a ref={skipRef} href="/files/soul" onClick={event => { event.preventDefault(); setEnded(true) }}
+        onKeyDown={event => {
+          if ((ended || reduced) && event.key === ' ') { event.preventDefault(); setEnded(true) }
+        }}>{lang ? '跳过 →' : 'skip →'}</a>
+    </nav>
+    {(!ended || reduced) && <div className="runner-stage">
+      <canvas ref={canvasRef} width={GRID_W} height={GRID_H}
+        aria-label="A pixel runner: Yongkang grows up in Nanjing, moves to Paris, then Shanghai." />
+      {!ended && !reduced && <>
+        <span className="runner-hud" ref={hudRef}>{'1999 · NANJING'}</span>
+        {!started && <p className="runner-hint">{lang ? '按空格 / 点击 开始' : 'press space / tap to run'}</p>}
+      </>}
+    </div>}
+    {(ended || reduced) && <EndCard />}
+  </main>
+}

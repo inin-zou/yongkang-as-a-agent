@@ -39,6 +39,14 @@ export function scaleAt(t: number): number {
   return scale
 }
 
+// The figure is drawn a little smaller than the world it grows into, so the
+// grown-up doesn't dominate the scene (owner's call): world 1/1.5/2/2.5 → figure 1/1.4/1.7/2.
+const FIGURE_SCALE: Record<number, number> = { 1: 1, 1.5: 1.4, 2: 1.7, 2.5: 2 }
+
+export function figureScaleAt(t: number): number {
+  return FIGURE_SCALE[scaleAt(t)] ?? scaleAt(t)
+}
+
 export function inTear(t: number): 0 | 1 | 2 {
   if (t >= TIMELINE.tear1.start && t < TIMELINE.tear1.end) return 1
   if (t >= TIMELINE.tear2.start && t < TIMELINE.tear2.end) return 2

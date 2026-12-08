@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cityAt, inTear, MIN_OBSTACLE_GAP, RUN_END, scaleAt, SCRIPT, tearProgress, TIMELINE, yearAt, type Spawn } from './script'
+import { cityAt, figureScaleAt, inTear, MIN_OBSTACLE_GAP, RUN_END, scaleAt, SCRIPT, tearProgress, TIMELINE, yearAt, type Spawn } from './script'
 
 const COLLECTIBLES = new Set(['knowledge', 'trophyWin', 'trophy'])
 const obstacles = SCRIPT.filter(s => !COLLECTIBLES.has(s.kind))
@@ -26,6 +26,11 @@ describe('timeline', () => {
   it('grows the figure by year', () => {
     expect([2004, 2005, 2012, 2017].map(y => scaleAt(firstT(y)))).toEqual([1, 1.5, 2, 2.5])
     expect(scaleAt(40)).toBe(2.5)
+  })
+
+  it('draws the grown figure smaller than the world scale', () => {
+    expect([2004, 2005, 2012, 2017].map(y => figureScaleAt(firstT(y)))).toEqual([1, 1.4, 1.7, 2])
+    expect(figureScaleAt(50)).toBe(2)
   })
 
   it('reports tears and their progress', () => {

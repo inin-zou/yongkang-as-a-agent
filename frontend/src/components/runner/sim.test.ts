@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createState, entitySize, FIGURE_X, figureBox, INVULNERABLE_S, MAX_DT, step, STUMBLE_S, type Entity, type RunnerState } from './sim'
-import { RUN_END } from './script'
+import { ARRIVE_X, createState, entitySize, FIGURE_X, figureBox, INVULNERABLE_S, MAX_DT, step, STUMBLE_S, type Entity, type RunnerState } from './sim'
+import { RUN_END, TIMELINE } from './script'
 
 const DT = 1 / 60
 const started = () => step(createState(), DT, { jump: true })
@@ -88,10 +88,40 @@ describe('sim', () => {
     expect(s.trophies).toBe(1)
   })
 
+  it('sizes the hitbox from the smaller figure', () => {
+    const s = run(land(started()), 30)
+    expect(figureBox(s).h).toBeCloseTo(28 * 2 * 0.9)
+  })
+
   it('stops in Shanghai', () => {
     const s = run(land(started()), 55.5)
     expect(s.t).toBeGreaterThanOrEqual(55.4)
     expect(s.speed).toBe(0)
     expect(s.grounded).toBe(true)
+  })
+
+  it('runs up to the tower and stops there', () => {
+    const s = land(started())
+    while (s.t < TIMELINE.arrive.start - 0.1) step(s, DT, { jump: false })
+    expect(s.x).toBe(FIGURE_X)
+    run(s, 1)
+    expect(s.x).toBeGreaterThan(FIGURE_X)
+    expect(s.x).toBeLessThan(ARRIVE_X)
+    let last = s.x
+    while (!s.done) { step(s, DT, { jump: false }); expect(s.x).toBeGreaterThanOrEqual(last); last = s.x }
+    expect(s.x).toBe(ARRIVE_X)
+    expect(s.frame).toBe('idle')
+  })
+
+  it('picks run, jump and stumble frames', () => {
+    const s = started()
+    expect(s.frame).toBe('jump')
+    land(s)
+    const seen = new Set<string>()
+    for (let i = 0; i < 30; i++) { step(s, DT, { jump: false }); seen.add(s.frame) }
+    expect([...seen].sort()).toEqual(['run1', 'run2', 'run3', 'run4'])
+    put(s, 'bug', s.x + 12)
+    step(s, DT, { jump: false })
+    expect(s.frame).toBe('stumble')
   })
 })
