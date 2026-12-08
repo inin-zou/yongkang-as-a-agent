@@ -39,7 +39,6 @@ const ContactPage = lazy(() => retryImport(() => import('./pages/ContactPage')))
 const MusicPage = lazy(() => retryImport(() => import('./pages/MusicPage')))
 const AdminPage = lazy(() => retryImport(() => import('./pages/AdminPage')))
 const RunnerIntro = lazy(() => retryImport(() => import('./components/runner/RunnerIntro')))
-const IntroLab = lazy(() => retryImport(() => import('./components/intro/IntroLab')))
 
 function PageLoader() {
   return (
@@ -99,11 +98,6 @@ const router = createBrowserRouter([
   {
     path: '/admin',
     element: <Navigate to="/files/admin" replace />,
-  },
-  {
-    // The journey intro, kept at its original lab URL.
-    path: '/lab/intro',
-    element: <Suspense fallback={<PageLoader />}><IntroLab /></Suspense>,
   },
 ])
 

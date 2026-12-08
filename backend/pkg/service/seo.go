@@ -109,12 +109,8 @@ func (s *SEOService) Resolve(path string) PageResolution {
 
 	switch {
 	case path == "/":
-		// The journey intro shows the same profile as SOUL.md: credit that page.
+		// The intro (a pixel runner) leads to the same profile as SOUL.md: credit that page.
 		return ok(page("Yongkang Zou — AI Engineer", "", "/files/soul"))
-	case path == "/lab/intro":
-		meta := page("Journey — Yongkang Zou", "", path)
-		meta.NoIndex = true
-		return ok(meta)
 	case path == "/admin":
 		return redirect("/files/admin")
 	case path == "/files":

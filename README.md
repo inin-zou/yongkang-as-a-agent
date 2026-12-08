@@ -2,15 +2,15 @@
 
 Personal site of Yongkang Zou — AI engineer. My way of learning: BFS → DFS.
 
-A scroll-driven intro tells the journey (Nanjing → Paris, economics → AI), then
-the site settles into a quiet "open document": a file-tree index on the left,
+A short pixel runner tells the journey (Nanjing → Paris → Shanghai, economics → AI),
+then the site settles into a quiet "open document": a file-tree index on the left,
 plain editorial pages on the right.
 
 **Live at [yongkang.dev](https://yongkang.dev)**
 
 ![yongkang.dev — SOUL.md](frontend/public/readme-preview.jpg)
 
-![The journey intro, shot 04: the Qinhuai frame splits at the centre and the Seine opens](frontend/public/readme-intro.jpg)
+![The pixel runner intro in Paris: the figure runs past an economics chart, the Eiffel Tower set back in grey](frontend/public/readme-runner.jpg)
 
 ## Stack
 
@@ -25,7 +25,7 @@ plain editorial pages on the right.
 
 | Route | Page |
 |---|---|
-| `/` | Journey intro — 7 scroll-scrubbed shots + the name card |
+| `/` | Pixel runner intro — Nanjing → Paris → Shanghai in ~1 minute, then the name card |
 | `/files/soul` | **SOUL.md** — bio, selected work, writing, background, one playable track |
 | `/files/memory` | **MEMORY.md** — writing, filterable by category; posts with likes and comments |
 | `/files/music` | **MUSIC.md** — inhibitor, track list, persistent player |
@@ -73,11 +73,10 @@ backend/
   data/*.json               Fallback data
 cv/                         CV sources (en: pdfLaTeX, zh: XeLaTeX + resume.cls) + build.sh
 frontend/
-  public/intro/shots/       Intro bitmap layers (WebP, generated from the storyboard)
   public/cv/                Published CV PDFs and sources
   src/components/
-    intro/                  IntroLab (timeline), pixelStretch (WebGL split & stretch),
-                            StudyInk (SVG text/diagrams over the shots)
+    runner/                 Pixel runner intro: figure, script (timeline), sim, sprites,
+                            render (Canvas 2D), RunnerIntro (shell), EndCard
     doc/                    DocumentLayout — top bar, file-tree directory, breadcrumb, footer
     soul/                   SOUL.md page, selected work, knowledge graph, contributions
     skill/                  Skills, experience, CV viewer, hackathons
@@ -87,18 +86,20 @@ frontend/
   src/styles/document.css   The paper design system for every /files page
 ```
 
-### The journey intro
+### The pixel runner intro
 
-- **Scroll is the clock.** A pinned GSAP ScrollTrigger scrubs one timeline (~12 viewport
-  heights); it plays backwards as naturally as forwards. A `play` mode runs it on its own.
-- **Bitmap layers + SVG ink.** Each shot is a few WebP layers generated from the storyboard
-  crops (environment, character poses, foreground). All legible text — book titles,
-  formulas, the Transformer diagram — is SVG laid over the art, so it is always spelled right.
-- **Horizontal pixel stretch** (`pixelStretch.ts`, WebGL with a Canvas 2D fallback): in shot 04
-  the frame is cut at the centre, the halves slide apart and the gap fills with the cut
-  columns stretched into strictly horizontal bands; then the next scene opens from the
-  centre. 07 → 08 reuses it, collapsing the bands into the page's divider rules.
-- `prefers-reduced-motion` gets static keyframes with captions; captions switch EN / 中.
+- **A scripted run, not a game to beat.** One button (Space / tap) jumps; hitting an obstacle
+  only makes the figure stumble. The year counts up from 1999 as it runs: it grows up in
+  Nanjing, crosses to Paris in 2018 (economics, then AI from 2022, hackathon trophies) and
+  stops at the Oriental Pearl Tower in Shanghai, then the name card. ~57 s; `skip →` any time.
+- **Pure core, thin shell.** `script.ts` (timeline), `sim.ts` (fixed-step simulation) and
+  `render.ts` (`layersFor`, a pure list of layers) are unit-tested; `RunnerIntro.tsx` owns the
+  loop, input, HUD, EN / 中 and the end card. No network requests.
+- **Pixel art as text.** The figure (four growth steps, run / jump / stumble / idle) and every
+  sprite are rows of characters in `figure.ts` / `sprites.ts`, drawn on a 640×200 canvas with
+  nearest-neighbour scaling. Landmarks sit back in grey; cities change with a band tear.
+- `prefers-reduced-motion` gets one static frame (three landmarks on one horizon) and the card.
+  The previous comic intro is tagged `intro-comic-v1`.
 
 ### Data flow
 

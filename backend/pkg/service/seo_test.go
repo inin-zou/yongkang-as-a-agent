@@ -81,7 +81,7 @@ func TestResolveStatuses(t *testing.T) {
 		{"/files/contact/message", "", 200},
 		{"/files/contact/nope", "", 404},
 		{"/files/nope", "", 404},
-		{"/lab/intro", "", 200},
+		{"/lab/intro", "", 404},
 		{"/wp-login.php", "", 404},
 		{"/files/soul/graph/x/y", "", 404},
 	} {

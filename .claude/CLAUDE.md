@@ -52,7 +52,7 @@ git push origin main
 
 **React frontend** (`frontend/`): React 19, Vite, TanStack Query, react-router 7, GSAP (intro), Tailwind v4 via `@tailwindcss/vite`. Vite proxies `/api` to the backend in dev.
 
-- **Routing** (`App.tsx`): `/` is the journey intro (`components/intro/IntroLab`). `/files/:tab/:item/:sub` renders `components/doc/DocumentLayout` (top bar, directory, breadcrumb, footer, player bar) around lazy `{Name}Page.tsx` (`soul`, `skill`, `memory`, `contact`, `music`, `admin`). `retryImport` reloads once on stale chunks. Old URLs redirect (`/files/soul/journey`, `/files/soul/projects`, `/files/skill/resume`, …).
+- **Routing** (`App.tsx`): `/` is the pixel runner intro (`components/runner/RunnerIntro`). `/files/:tab/:item/:sub` renders `components/doc/DocumentLayout` (top bar, directory, breadcrumb, footer, player bar) around lazy `{Name}Page.tsx` (`soul`, `skill`, `memory`, `contact`, `music`, `admin`). `retryImport` reloads once on stale chunks. Old URLs redirect (`/files/soul/journey`, `/files/soul/projects`, `/files/skill/resume`, …).
 - **API layer:** `lib/api/request.ts` is the only `fetch` wrapper: `/api` base, `?_t=timestamp` on every request (CDN cache busting, required), JSON/FormData bodies, `Authorization: Bearer`, `ApiError` with status. Endpoints are grouped in `lib/api/*.ts` and re-exported from `lib/api/index.ts`.
 - **Query keys:** always from `lib/queryKeys.ts` (same tuples everywhere, so invalidation works).
 - **Contexts:** providers in `lib/AuthContext.tsx` / `lib/MusicPlayerContext.tsx`; the context objects and hooks in `lib/auth.ts` (`useAuth`) / `lib/musicPlayer.ts` (`useMusicPlayer`), so provider files export only components (react-refresh).
@@ -75,7 +75,7 @@ git push origin main
 - **Music player:** `MusicPlayerProvider` owns one `<audio>` that persists across navigation; `MusicPlayerBar` sits in `DocumentLayout`.
 - **AI endpoints:** `POST /api/admin/generate-draft` (idea → HTML) and `POST /api/admin/refine-draft` (content → markdown); images go through the Gemini File API, videos/GIFs are text-only context.
 - **Media upload:** `useBlogMediaUpload` + `MediaUploadBar` → Supabase Storage `blog-media`; HEIC→PNG; audio WAV/FLAC/AIFF→MP3 via lazy ffmpeg.wasm (`mediaConvert.ts`).
-- **Journey intro:** `components/intro/` — GSAP ScrollTrigger scrubs one pinned timeline; bitmap WebP layers (`public/intro/shots/`) + SVG ink for all legible text; `pixelStretch.ts` (WebGL + Canvas 2D fallback) does the horizontal pixel split (01→02 off-centre, 04 centre, 07→08 collapse into rules). Reduced motion gets static keyframes.
+- **Pixel runner intro:** `components/runner/` — scripted ~57 s run (Nanjing → Paris → Shanghai) on a 640×200 Canvas 2D: `script.ts` timeline (year = score), `sim.ts` fixed-step sim (hits stumble, never end), `render.ts` pure `layersFor` + drawing, `figure.ts`/`sprites.ts` pixel art as character rows, `RunnerIntro.tsx` shell (input, HUD, EN/中, skip, reduced motion, end card). The old comic intro is tag `intro-comic-v1`.
 - **CV:** `cv/<lang>/resume.tex` (en: pdfLaTeX, zh: XeLaTeX + `resume.cls`); `make cv` compiles into `frontend/public/cv/`. The CV page is offline: `/files/skill/cv` redirects (301) to Experience and nothing is published under `/cv/`, so don't commit `make cv` output. Never publish phone numbers.
 - **Knowledge graph:** `/files/soul/graph` (KnowledgeGraph), canvas force-directed graph built from Supabase data.
 - **Hardcoded hackathon counts (UPDATE WHEN ADDING HACKATHONS):** totals are hand-written; update all in lockstep:
