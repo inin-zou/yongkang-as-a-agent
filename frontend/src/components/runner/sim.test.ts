@@ -82,7 +82,8 @@ describe('sim', () => {
     const s = land(started())
     put(s, 'knowledge', FIGURE_X + 5, 10)
     step(s, DT, { jump: false })
-    expect(s.aura).toBeCloseTo(0.1)
+    expect(s.entities.some(e => e.kind === 'knowledge')).toBe(false) // picked up
+    expect('aura' in s).toBe(false)
     put(s, 'trophy', FIGURE_X + 5, 10)
     step(s, DT, { jump: false })
     expect(s.trophies).toBe(1)

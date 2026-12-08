@@ -27,7 +27,7 @@ export interface RunnerState {
   /** The figure's left edge. FIGURE_X for the whole run; in the arrive window it runs on to ARRIVE_X. */
   x: number; y: number; vy: number; grounded: boolean
   speed: number; stumbleUntil: number; invulnerableUntil: number; stumbles: number
-  aura: number; trophies: number; frame: RunFrame
+  trophies: number; frame: RunFrame
   entities: Entity[]; nextSpawn: number; distance: number
 }
 
@@ -48,7 +48,7 @@ export function createState(): RunnerState {
   return {
     t: 0, started: false, done: false, x: FIGURE_X, y: 0, vy: 0, grounded: true,
     speed: BASE_SPEED, stumbleUntil: 0, invulnerableUntil: 0, stumbles: 0,
-    aura: 0, trophies: 0, frame: 'run1', entities: [], nextSpawn: 0, distance: 0,
+    trophies: 0, frame: 'run1', entities: [], nextSpawn: 0, distance: 0,
   }
 }
 
@@ -119,8 +119,7 @@ function tick(s: RunnerState, dt: number) {
     if (!hit) continue
     if (COLLECTIBLE.has(e.kind)) {
       e.taken = true
-      if (e.kind === 'knowledge') s.aura = Math.min(1, Math.round((s.aura + 0.1) * 10) / 10)
-      else s.trophies++
+      if (e.kind !== 'knowledge') s.trophies++ // knowledge icons just vanish when picked up
     } else if (s.t >= s.invulnerableUntil) {
       s.stumbles++
       s.stumbleUntil = s.t + STUMBLE_S

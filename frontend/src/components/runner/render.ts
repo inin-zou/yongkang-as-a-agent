@@ -11,7 +11,7 @@ export type Layer =
   | { kind: 'tear'; progress: number; from: City; to: City; narrow: boolean }
   | { kind: 'ground'; offset: number }
   | { kind: 'entity'; entity: Entity }
-  | { kind: 'figure'; scale: number; frame: RunFrame; x: number; y: number; blink: boolean; levelUp: boolean; aura: number }
+  | { kind: 'figure'; scale: number; frame: RunFrame; x: number; y: number; blink: boolean; levelUp: boolean }
 
 const INK = '#171717'
 const MUTED = '#68675f' // --color-ink-muted in document.css
@@ -63,7 +63,7 @@ export function layersFor(s: RunnerState, narrow = false): Layer[] {
   layers.push({ kind: 'ground', offset: s.distance })
   for (const entity of s.entities) if (!entity.taken) layers.push({ kind: 'entity', entity })
   layers.push({ kind: 'figure', scale: figureScaleAt(s.t), frame: s.frame, x: figureDrawX(s.x, narrow), y: s.y, blink: s.t < s.stumbleUntil,
-    levelUp: figureScaleAt(s.t) !== figureScaleAt(Math.max(0, s.t - 0.3)), aura: s.aura })
+    levelUp: figureScaleAt(s.t) !== figureScaleAt(Math.max(0, s.t - 0.3)) })
   return layers
 }
 
@@ -161,7 +161,7 @@ function drawTear(ctx: CanvasRenderingContext2D, { progress, from, to, narrow }:
   })
 }
 function drawFigure(ctx: CanvasRenderingContext2D, layer: Extract<Layer, { kind: 'figure' }>) {
-  const { scale, frame, aura, blink, levelUp } = layer
+  const { scale, frame, blink, levelUp } = layer
   const mask = figureMask(scale, frame)
   const key = `${scale}:${frame}:${levelUp}`
   let canvas = figures.get(key)
@@ -174,17 +174,6 @@ function drawFigure(ctx: CanvasRenderingContext2D, layer: Extract<Layer, { kind:
   }
   const top = Math.round(GROUND_Y - layer.y - mask.h)
   ctx.save()
-  if (aura > 0 || levelUp) {
-    ctx.fillStyle = ACCENT
-    for (let ring = 0; ring < 3; ring++) {
-      ctx.globalAlpha = levelUp ? 0.5 / (ring + 1) : aura * 0.24 / (ring + 1)
-      for (let i = 0; i < 28; i++) {
-        const angle = i * Math.PI * 2 / 28
-        ctx.fillRect(Math.round(layer.x + mask.w / 2 + Math.cos(angle) * (mask.w / 2 + 4 + ring * 3)),
-          Math.round(top + mask.h / 2 + Math.sin(angle) * (mask.h / 2 + 3 + ring * 3)), 2, 2)
-      }
-    }
-  }
   ctx.globalAlpha = blink ? 0.55 : 1
   ctx.drawImage(canvas, Math.round(layer.x), top)
   ctx.restore()
@@ -228,6 +217,6 @@ export function drawStatic(ctx: CanvasRenderingContext2D): void {
     { kind: 'paper' },
     ...(['nanjing', 'paris', 'shanghai'] as const).map((city): Layer => ({ kind: 'landmark', city, x: left[city], y: FAR_BANK - LANDMARKS[city].rows.length })),
     { kind: 'ground', offset: 0 },
-    { kind: 'figure', scale: 2, frame: 'idle', x: left.shanghai + PEARL_X - 56, y: 0, blink: false, levelUp: false, aura: 0 },
+    { kind: 'figure', scale: 2, frame: 'idle', x: left.shanghai + PEARL_X - 56, y: 0, blink: false, levelUp: false },
   ])
 }

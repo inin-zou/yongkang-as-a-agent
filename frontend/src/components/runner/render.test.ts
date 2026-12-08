@@ -74,4 +74,9 @@ describe('layersFor', () => {
     expect(figure(layersFor(at(56, { x: ARRIVE_X }), true)).x).toBeCloseTo(stop)
     expect(figure(layersFor(at(56, { x: ARRIVE_X }))).x).toBe(ARRIVE_X)
   })
+
+  it('draws the figure without an aura', () => {
+    const f = figure(layersFor(at(30)))
+    expect('aura' in f).toBe(false)
+  })
 })
