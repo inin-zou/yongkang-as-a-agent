@@ -201,7 +201,7 @@ func writeSiteNav(d *htmlDoc) {
 
 func (s *SEOService) writeProfile(d *htmlDoc) {
 	soul := s.soul()
-	d.el("h1", "Yongkang Zou — AI Engineer in Paris")
+	d.el("h1", "Yongkang Zou — AI Engineer in Shanghai")
 	for _, p := range soul.Bio {
 		d.el("p", p)
 	}
@@ -432,7 +432,7 @@ func (s *SEOService) LLMs() []byte {
 
 	line("# Yongkang Zou")
 	line("")
-	line("> AI Engineer in Paris. Builds agents, voice agents and LLM infrastructure; hackathon regular; also makes music as inhibitor.")
+	line("> AI Engineer in Shanghai. Builds agents, voice agents and LLM infrastructure; hackathon regular; also makes music as inhibitor.")
 	line("")
 	for _, p := range soul.Bio {
 		line("%s", strings.ReplaceAll(p, "\n", " "))
@@ -446,7 +446,7 @@ func (s *SEOService) LLMs() []byte {
 	}
 	line("- Education: %s", profileEducation)
 	line("- Languages: %s", soul.Languages)
-	line("- Based in: Paris, France (%s)", profileOrigin)
+	line("- Based in: Shanghai, China (%s)", profileOrigin)
 	line("")
 
 	line("## Links")

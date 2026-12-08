@@ -35,7 +35,7 @@ func TestBodyProfile(t *testing.T) {
 	body := NewSEOService(contentFake).Body("/files/soul/")
 	for _, want := range []string{
 		`<div class="prerender">`,
-		"<h1>Yongkang Zou — AI Engineer in Paris</h1>",
+		"<h1>Yongkang Zou — AI Engineer in Shanghai</h1>",
 		"<p>Stored bio &lt;b&gt;.</p>",
 		"Currently: Agent Eval",
 		"Languages: Chinese (native)", // default kept when the stored page omits it
@@ -122,7 +122,7 @@ func TestBodyEmptyWhenNothingToShow(t *testing.T) {
 func TestLLMs(t *testing.T) {
 	out := string(NewSEOService(contentFake).LLMs())
 	for _, want := range []string{
-		"# Yongkang Zou\n\n> AI Engineer in Paris.",
+		"# Yongkang Zou\n\n> AI Engineer in Shanghai.",
 		"Stored bio <b>.",
 		"- Hackathons: 4, with 2 wins",
 		"- [GitHub](https://github.com/inin-zou)",

@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 export const SITE_URL = 'https://yongkang.dev'
 export const DEFAULT_TITLE = 'Yongkang Zou — AI Engineer'
 export const DEFAULT_DESCRIPTION =
-  'AI Engineer in Paris. My way of learning: BFS → DFS — try everything that interests me, then build solid projects real users depend on.'
+  'AI Engineer in Shanghai. My way of learning: BFS → DFS — try everything that interests me, then build solid projects real users depend on.'
 
 export interface PageMeta {
   title: string

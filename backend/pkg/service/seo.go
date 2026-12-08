@@ -19,7 +19,7 @@ const SiteURL = "https://yongkang.dev"
 
 // DefaultDescription is the site-wide description; frontend/index.html carries
 // the same text as its static default.
-const DefaultDescription = "AI Engineer in Paris. My way of learning: BFS → DFS — try everything that interests me, then build solid projects real users depend on."
+const DefaultDescription = "AI Engineer in Shanghai. My way of learning: BFS → DFS — try everything that interests me, then build solid projects real users depend on."
 
 // DefaultImage is the Open Graph card rendered from frontend/og/og-card.html.
 const DefaultImage = SiteURL + "/og-image.png"

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal site of Yongkang ZOU, an AI Engineer in Paris. A scroll-driven journey intro (`/`) leads into a quiet paper "open document": a file-tree index on the left (SOUL.md, MEMORY.md, MUSIC.md, MORE / ARCHIVE, ADMIN.md) and plain editorial pages on the right. Live at **https://yongkang.dev**. Public repo at **https://github.com/inin-zou/yongkang-as-a-agent**. The previous dark "note app" design is preserved on the `archive-design` branch.
+Personal site of Yongkang ZOU, an AI Engineer in Shanghai. A scroll-driven journey intro (`/`) leads into a quiet paper "open document": a file-tree index on the left (SOUL.md, MEMORY.md, MUSIC.md, MORE / ARCHIVE, ADMIN.md) and plain editorial pages on the right. Live at **https://yongkang.dev**. Public repo at **https://github.com/inin-zou/yongkang-as-a-agent**. The previous dark "note app" design is preserved on the `archive-design` branch.
 
 ## Commands
 

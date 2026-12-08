@@ -184,7 +184,7 @@ func HeadTags(meta service.PageMeta) string {
 	if meta.Image == service.DefaultImage {
 		line(`<meta property="og:image:width" content="1200" />`)
 		line(`<meta property="og:image:height" content="630" />`)
-		line(`<meta property="og:image:alt" content="Yongkang Zou — AI Engineer, Paris" />`)
+		line(`<meta property="og:image:alt" content="Yongkang Zou — AI Engineer, Shanghai" />`)
 	}
 	line(`<meta name="twitter:card" content="summary_large_image" />`)
 	line(`<meta name="twitter:title" content="%s" />`, e(meta.Title))
