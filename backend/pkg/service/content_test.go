@@ -141,3 +141,12 @@ func TestLLMs(t *testing.T) {
 		t.Error("archived post in llms.txt")
 	}
 }
+
+func TestDefaultFocus(t *testing.T) {
+	fake := contentFake
+	fake.soul = nil // nothing stored: the defaults show
+	body := NewSEOService(fake).Body("/files/soul")
+	if want := "<dt>Focus</dt><dd>Post-Training · Agent Harnesses · Data Curation</dd>"; !strings.Contains(body, want) {
+		t.Errorf("profile body missing %q", want)
+	}
+}

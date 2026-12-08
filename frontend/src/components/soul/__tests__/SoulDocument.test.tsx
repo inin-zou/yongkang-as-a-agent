@@ -141,7 +141,7 @@ describe('SOUL pages', () => {
     expect(rows).toEqual([
       ['now', 'Research Engineer, Post-Training · MX AI Lab'],
       ['before', 'Epiminds · Mozart AI'],
-      ['focus', 'Agent Runtime · Context Engineering · Agent Eval'], // the page's default currently
+      ['focus', 'Post-Training · Agent Harnesses · Data Curation'], // the page's default currently
       ['also', 'makes music as inhibitor'],
     ])
     expect(container.querySelector('.soul-previously, .soul-music, .soul-currently')).not.toBeInTheDocument()

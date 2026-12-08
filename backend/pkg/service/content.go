@@ -73,7 +73,7 @@ func defaultSoul() soulPage {
 			"My way of learning: BFS -> DFS",
 			"BFS: I try everything that interests me, don't want to become boring.\nDFS: building solid projects that real users depend on.",
 		},
-		Currently: "Agent Runtime · Context Engineering · Agent Eval",
+		Currently: "Post-Training · Agent Harnesses · Data Curation",
 		Languages: "Chinese (native) · French (DALF C2) · English (IELTS 7.0)",
 	}
 }
