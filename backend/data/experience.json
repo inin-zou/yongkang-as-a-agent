@@ -95,7 +95,7 @@
     "company": "Epiminds",
     "location": "Stockholm, Sweden",
     "start_date": "2026-02",
-    "end_date": "2026-03",
+    "end_date": "2026-05",
     "skill_assembled": "Marketing AI — applied AI agent techniques to content marketing automation",
     "highlights": [
       "Applied AI agent techniques to automate ad distribution workflows",
@@ -105,5 +105,22 @@
     "note": null,
     "sort_order": 5,
     "created_at": "2026-04-07T17:08:56.012339+00:00"
+  },
+  {
+    "id": "ad0df4d6-66e3-4477-83d2-7abe3dd51ffe",
+    "role": "Research Engineer",
+    "company": "MX AI Lab",
+    "location": "Shanghai, China",
+    "start_date": "2026-12",
+    "end_date": null,
+    "skill_assembled": "Post-Training: build agent harnesses and training pipelines for LLMs, curate data for post-training, and contribute to post-training experiments",
+    "highlights": [
+      "Built agent harnesses and training pipelines for LLMs",
+      "Curated data for post-training",
+      "Contributed to post-training experiments"
+    ],
+    "note": null,
+    "sort_order": 6,
+    "created_at": "2026-12-08T00:00:00Z"
   }
 ]

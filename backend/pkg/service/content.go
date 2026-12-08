@@ -22,7 +22,7 @@ import (
 // and selectedWork.tsx. Change them together.
 const (
 	profileEmail     = "yongkang.zou.ai@gmail.com"
-	profilePrevious  = "Previously at Epiminds and Mozart AI. I also make music as inhibitor."
+	profilePrevious  = "Research Engineer at MX AI Lab. Previously at Epiminds and Mozart AI. I also make music as inhibitor."
 	profileEducation = "MSc Computer Science · Université Paris Dauphine–PSL"
 	profileOrigin    = "From Nanjing to France, from economics to computer science."
 )
@@ -51,7 +51,9 @@ var selectedWork = []workItem{
 
 type backgroundRow struct{ Company, URL, Role, Years string }
 
+// URL may be empty: the company is then shown without a link.
 var background = []backgroundRow{
+	{"MX AI Lab", "", "Research Engineer", "2026"},
 	{"Epiminds", "https://epiminds.com/", "Founding AI Engineer", "2026"},
 	{"Mozart AI", "https://mozartai.com/", "AI Engineer", "2025–2026"},
 }
@@ -237,7 +239,11 @@ func (s *SEOService) writeProfile(d *htmlDoc) {
 	d.el("h2", "Background")
 	d.raw("<ul>\n")
 	for _, r := range background {
-		d.raw("<li>" + d.link(r.Company, r.URL) + " — " + esc(r.Role) + ", " + esc(r.Years) + "</li>\n")
+		company := esc(r.Company)
+		if r.URL != "" {
+			company = d.link(r.Company, r.URL)
+		}
+		d.raw("<li>" + company + " — " + esc(r.Role) + ", " + esc(r.Years) + "</li>\n")
 	}
 	d.raw("<li>" + esc(profileEducation) + "</li>\n</ul>\n")
 	d.el("p", profileOrigin)
@@ -462,7 +468,11 @@ func (s *SEOService) LLMs() []byte {
 	line("## Experience")
 	line("")
 	for _, r := range background {
-		line("- %s at [%s](%s), %s", r.Role, r.Company, r.URL, r.Years)
+		company := r.Company
+		if r.URL != "" {
+			company = fmt.Sprintf("[%s](%s)", r.Company, r.URL)
+		}
+		line("- %s at %s, %s", r.Role, company, r.Years)
 	}
 	line("- Full history: [%s/files/skill/experience](%s/files/skill/experience)", SiteURL, SiteURL)
 	line("")

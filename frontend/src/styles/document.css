@@ -342,7 +342,7 @@
 .document-layout .soul-readme .soul-post-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; }
 .document-layout .soul-post-row p { grid-column: 1 / -1; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .document-layout .soul-background-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 12px; margin-bottom: 8px; }
-.document-layout .soul-background-row a { color: var(--color-ink); font-weight: 500; }
+.document-layout .soul-background-row > :first-child { color: var(--color-ink); font-weight: 500; }
 .document-layout .soul-education { margin: 28px 0 0; font-weight: 500; }
 .document-layout .soul-education + p { margin-top: 0; }
 .document-layout .soul-featured-track { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 20px; margin: 24px 0; }

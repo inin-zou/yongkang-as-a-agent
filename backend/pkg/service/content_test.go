@@ -43,6 +43,8 @@ func TestBodyProfile(t *testing.T) {
 		`<a href="https://github.com/inin-zou/Clio">Clio</a>`,
 		`<a href="/files/memory/technical/voice">Voice &lt;agents&gt;</a> (2026-03-01)`,
 		"MSc Computer Science",
+		"<li>MX AI Lab — Research Engineer, 2026</li>", // no URL: no link
+		`<a href="https://epiminds.com/">Epiminds</a> — Founding AI Engineer`,
 		`<a href="mailto:yongkang.zou.ai@gmail.com">`,
 		`<a href="/files/skill/hackathons">Hackathons</a>`, // site nav
 	} {
@@ -126,6 +128,8 @@ func TestLLMs(t *testing.T) {
 		"- [Codex Privacy HUD](https://github.com/inin-zou/codex-privacy-hud): ",
 		"- [Voice <agents>](https://yongkang.dev/files/memory/technical/voice) (2026-03-01): Latency notes.",
 		"## Optional",
+		"- Research Engineer at MX AI Lab, 2026\n",
+		"- Founding AI Engineer at [Epiminds](https://epiminds.com/), 2026",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("llms.txt missing %q\n%s", want, out)
